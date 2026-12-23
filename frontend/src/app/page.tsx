@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useCreateTask, useTasks, useUpdateTask } from '@/hooks/useTasks';
 import { useLogout, useMe } from '@/hooks/useAuth';
+import { getApiError } from '@/lib/utils';
 import Modal from '@/components/Modal';
 import TaskCard from '@/components/TaskCard';
 import TaskFiltersBar from '@/components/TaskFiltersBar';
@@ -21,9 +22,29 @@ export default function TasksPage() {
   const updateMutation = useUpdateTask();
   const logoutMutation = useLogout();
 
+  const openCreate = () => {
+    createMutation.reset();
+    setIsCreateOpen(true);
+  };
+
+  const closeCreate = () => {
+    createMutation.reset();
+    setIsCreateOpen(false);
+  };
+
+  const openEdit = (task: Task) => {
+    updateMutation.reset();
+    setEditingTask(task);
+  };
+
+  const closeEdit = () => {
+    updateMutation.reset();
+    setEditingTask(null);
+  };
+
   const handleCreate = (payload: CreateTaskPayload) => {
     createMutation.mutate(payload, {
-      onSuccess: () => setIsCreateOpen(false),
+      onSuccess: closeCreate,
     });
   };
 
@@ -31,7 +52,7 @@ export default function TasksPage() {
     if (!editingTask) return;
     updateMutation.mutate(
       { id: editingTask.id, payload },
-      { onSuccess: () => setEditingTask(null) }
+      { onSuccess: closeEdit }
     );
   };
 
@@ -79,7 +100,7 @@ export default function TasksPage() {
             )}
           </div>
           <button
-            onClick={() => setIsCreateOpen(true)}
+            onClick={openCreate}
             className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -120,7 +141,7 @@ export default function TasksPage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {data?.data.map((task) => (
-                <TaskCard key={task.id} task={task} onEdit={setEditingTask} />
+                <TaskCard key={task.id} task={task} onEdit={openEdit} />
               ))}
             </div>
           )}
@@ -138,25 +159,27 @@ export default function TasksPage() {
       {/* Create Modal */}
       <Modal
         isOpen={isCreateOpen}
-        onClose={() => setIsCreateOpen(false)}
+        onClose={closeCreate}
         title="Yeni Görev Oluştur"
       >
         <TaskForm
           onSubmit={handleCreate}
           isLoading={createMutation.isPending}
+          error={createMutation.isError ? getApiError(createMutation.error) : null}
         />
       </Modal>
 
       {/* Edit Modal */}
       <Modal
         isOpen={!!editingTask}
-        onClose={() => setEditingTask(null)}
+        onClose={closeEdit}
         title="Görevi Düzenle"
       >
         <TaskForm
           onSubmit={handleUpdate}
           defaultValues={editingTask ?? undefined}
           isLoading={updateMutation.isPending}
+          error={updateMutation.isError ? getApiError(updateMutation.error) : null}
         />
       </Modal>
     </div>
