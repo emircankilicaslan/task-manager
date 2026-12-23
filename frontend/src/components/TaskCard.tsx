@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useDeleteTask, useUpdateTaskStatus } from '@/hooks/useTasks';
+import { getApiError } from '@/lib/utils';
 import type { Task, TaskStatus } from '@/types';
 
 const STATUS_LABELS: Record<TaskStatus, string> = {
@@ -52,6 +53,12 @@ export default function TaskCard({ task, onEdit }: TaskCardProps) {
     const next = order[(order.indexOf(task.status) + 1) % order.length];
     statusMutation.mutate({ id: task.id, status: next });
   };
+
+  const mutationError = deleteMutation.isError
+    ? getApiError(deleteMutation.error)
+    : statusMutation.isError
+      ? getApiError(statusMutation.error)
+      : null;
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm hover:shadow-md transition-shadow">
@@ -110,6 +117,12 @@ export default function TaskCard({ task, onEdit }: TaskCardProps) {
           </span>
         )}
       </div>
+
+      {mutationError && (
+        <p role="alert" className="mt-2 text-xs text-red-600">
+          {mutationError}
+        </p>
+      )}
     </div>
   );
 }

@@ -1,38 +1,35 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
+import { mergeFilters } from '@/lib/filters';
 import type { TaskFilters, TaskPriority, TaskStatus } from '@/types';
 
 interface TaskFiltersBarProps {
   filters: TaskFilters;
-  onChange: (filters: TaskFilters) => void;
+  onChange: Dispatch<SetStateAction<TaskFilters>>;
 }
 
 export default function TaskFiltersBar({ filters, onChange }: TaskFiltersBarProps) {
   const [search, setSearch] = useState(filters.search ?? '');
 
-  // Debounce search
+  // Aramayı geciktir. Güncelleme, zamanlayıcı kurulduğu andaki değil o anki süzgeçlere uygulanır;
+  // arama değişmediyse (ilk açılış, sıfırlama) sayfa numarasına dokunulmaz.
   useEffect(() => {
     const timer = setTimeout(() => {
-      onChange({ ...filters, search, page: 1 });
+      onChange((prev) =>
+        (prev.search ?? '') === search ? prev : mergeFilters(prev, { search })
+      );
     }, 400);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search]);
+  }, [search, onChange]);
 
-  const handleStatus = useCallback(
-    (status: TaskStatus | '') => {
-      onChange({ ...filters, status, page: 1 });
-    },
-    [filters, onChange]
-  );
+  const handleStatus = (status: TaskStatus | '') => {
+    onChange((prev) => mergeFilters(prev, { status }));
+  };
 
-  const handlePriority = useCallback(
-    (priority: TaskPriority | '') => {
-      onChange({ ...filters, priority, page: 1 });
-    },
-    [filters, onChange]
-  );
+  const handlePriority = (priority: TaskPriority | '') => {
+    onChange((prev) => mergeFilters(prev, { priority }));
+  };
 
   const handleReset = () => {
     setSearch('');

@@ -8,12 +8,15 @@ interface TaskFormProps {
   onSubmit: (data: CreateTaskPayload) => void;
   defaultValues?: Partial<Task>;
   isLoading?: boolean;
+  /** Sunucudan dönen hata mesajı; formun üstünde gösterilir. */
+  error?: string | null;
 }
 
 export default function TaskForm({
   onSubmit,
   defaultValues,
   isLoading,
+  error,
 }: TaskFormProps) {
   const {
     register,
@@ -44,6 +47,12 @@ export default function TaskForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      {error && (
+        <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          {error}
+        </div>
+      )}
+
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Başlık <span className="text-red-500">*</span>
