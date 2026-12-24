@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/emircankilicaslan/task-manager/actions/workflows/ci.yml/badge.svg) ![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-green.svg)
 
-> **English summary:** A full-stack task manager: a Laravel 11 REST API with token authentication (Sanctum), policies and soft deletes, and a Next.js 14 (App Router) frontend with React Query. 22 backend and 11 frontend tests, CI on GitHub Actions.
+> **English summary:** A full-stack task manager: a Laravel 11 REST API with token authentication (Sanctum), policies and soft deletes, and a Next.js 14 (App Router) frontend with React Query. 22 backend and 13 frontend tests, CI on GitHub Actions.
 
 Token tabanlı kimlik doğrulamalı bir **Laravel 11** REST API'si ile **Next.js 14** (App Router) arayüzünden oluşan, uçtan uca bir görev yönetimi uygulaması.
 
@@ -63,7 +63,7 @@ cd backend && composer install && cp .env.example .env && php artisan key:genera
 vendor/bin/phpunit
 vendor/bin/pint --test
 
-# Ön yüz (Vitest, 11 test)
+# Ön yüz (Vitest, 13 test)
 cd frontend && npm install
 npm run lint && npm run type-check && npm test && npm run build
 ```
