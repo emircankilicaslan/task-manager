@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useCreateTask, useTasks, useUpdateTask } from '@/hooks/useTasks';
 import { useLogout, useMe } from '@/hooks/useAuth';
 import { getApiError } from '@/lib/utils';
@@ -24,11 +24,9 @@ export default function TasksPage() {
 
   // Son sayfadaki son görev silinince boş sayfada kalınmasın
   const lastPage = data?.meta.last_page;
-  useEffect(() => {
     if (lastPage !== undefined && (filters.page ?? 1) > lastPage) {
-      setFilters((f) => ({ ...f, page: lastPage }));
-    }
-  }, [lastPage, filters.page]);
+    setFilters((f) => ({ ...f, page: lastPage }));
+  }
 
   const openCreate = () => {
     createMutation.reset();

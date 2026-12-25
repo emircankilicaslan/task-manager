@@ -2,9 +2,9 @@
 
 ![CI](https://github.com/emircankilicaslan/task-manager/actions/workflows/ci.yml/badge.svg) ![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-green.svg)
 
-> **English summary:** A full-stack task manager: a Laravel 11 REST API with token authentication (Sanctum), policies and soft deletes, and a Next.js 14 (App Router) frontend with React Query. 22 backend and 13 frontend tests, CI on GitHub Actions.
+> **English summary:** A full-stack task manager: a Laravel 12 REST API with token authentication (Sanctum), policies and soft deletes, and a Next.js 16 (App Router) frontend with React Query. 22 backend and 13 frontend tests, CI on GitHub Actions.
 
-Token tabanlı kimlik doğrulamalı bir **Laravel 11** REST API'si ile **Next.js 14** (App Router) arayüzünden oluşan, uçtan uca bir görev yönetimi uygulaması.
+Token tabanlı kimlik doğrulamalı bir **Laravel 12** REST API'si ile **Next.js 16** (App Router) arayüzünden oluşan, uçtan uca bir görev yönetimi uygulaması.
 
 ---
 
@@ -21,13 +21,13 @@ Token tabanlı kimlik doğrulamalı bir **Laravel 11** REST API'si ile **Next.js
 ## Kullanılan Teknolojiler
 
 **Arka uç**
-- PHP 8.2 / Laravel 11
+- PHP 8.2 / Laravel 12
 - Laravel Sanctum (token tabanlı kimlik doğrulama)
 - MySQL
 - Form Request, API Resource, Policy, SoftDeletes
 
 **Ön yüz**
-- Next.js 14 (App Router)
+- Next.js 16 (App Router)
 - TypeScript
 - TanStack React Query v5
 - React Hook Form
@@ -77,7 +77,7 @@ GitHub Actions her push ve pull request'te Pint, PHPUnit, ESLint, tip denetimi, 
 ### Gereksinimler
 
 - PHP >= 8.2 ve Composer
-- Node.js >= 18 ve npm
+- Node.js >= 22.12 ve npm
 - MySQL
 
 ### Arka uç (Laravel)
